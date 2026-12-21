@@ -41,8 +41,8 @@ test.describe('the sitemap', () => {
   test('lists the App routes that exist and no others', async ({ request }) => {
     const paths = await sitemapPaths(request);
 
-    // Sıra has real detail, legal, and support pages; fixtures exercise the
-    // remaining route states.
+    // Written pages are discoverable. Fixtures exercise the remaining route states.
+    expect(paths).toContain('/apps/pick-my-lift/');
     expect(paths).toContain('/apps/sira/');
     expect(paths).toContain('/apps/sira/privacy/');
     expect(paths).toContain('/apps/sira/support/');
@@ -51,12 +51,8 @@ test.describe('the sitemap', () => {
     expect(paths).toContain('/apps/_fixture-live-app/privacy/');
     expect(paths).toContain('/apps/_fixture-launched-app/terms/');
 
-    /*
-      The other real Apps have a card on the catalogue and nothing else. Naming
-      a route for them would send a crawler at the 404 page, which is exactly the
-      failure the conditional routes were built to avoid.
-    */
-    for (const slug of ['fiilo', 'plan-the-day', 'pick-my-lift']) {
+    // Cards for Apps without a page have no detail routes for crawlers.
+    for (const slug of ['fiilo', 'plan-the-day']) {
       expect(paths.some((path) => path.startsWith(`/apps/${slug}/`))).toBe(false);
     }
   });

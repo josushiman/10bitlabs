@@ -6,8 +6,8 @@ import { sitemapUrls } from './support';
 
 /*
   Every other test in this suite runs against the build the fixtures are admitted
-  into. This one runs against the build the public gets: no fixtures, Grid's
-  detail page and Sıra's detail, legal, and support pages.
+  into. This one runs against the build the public gets with written App detail,
+  legal, and support pages and no fixtures.
 
   It is the guard on the promise the routes are built around — that a page cannot
   be published by accident. A filter that stopped filtering, or a placeholder body
@@ -50,10 +50,10 @@ test.describe('the build the public gets', () => {
       .filter((file) => file.endsWith('.html'))
       .map((file) => `/${relative(OUT, file).replace(/(index)?\.html$/, '').replace(/\/$/, '')}`);
 
-    // Grid has detail copy; Sıra also has legal and support documents.
     expect(routes).toContain('/apps');
     expect(routes.filter((route) => route.startsWith('/apps/')).sort()).toEqual([
       '/apps/grid',
+      '/apps/pick-my-lift',
       '/apps/sira',
       '/apps/sira/privacy',
       '/apps/sira/support',
@@ -85,7 +85,7 @@ test.describe('the build the public gets', () => {
     const htmlFiles = (await filesUnder(OUT)).filter((file) => file.endsWith('.html'));
     for (const file of htmlFiles) {
       const html = await readFile(file, 'utf8');
-      if (['grid', 'sira'].some((slug) => file.endsWith(join('apps', slug, 'index.html')))) {
+      if (['grid', 'pick-my-lift', 'sira'].some((slug) => file.endsWith(join('apps', slug, 'index.html')))) {
         expect(html).toContain('SoftwareApplication');
       } else {
         expect(html, `${file} describes an unpublished App`).not.toContain('SoftwareApplication');
@@ -108,6 +108,7 @@ test.describe('the build the public gets', () => {
       paths.filter((path) => path !== '/apps/' && path.startsWith('/apps/')).sort()
     ).toEqual([
       '/apps/grid/',
+      '/apps/pick-my-lift/',
       '/apps/sira/',
       '/apps/sira/privacy/',
       '/apps/sira/support/',
