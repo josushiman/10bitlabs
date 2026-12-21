@@ -27,6 +27,9 @@ test.describe('the App detail route', () => {
       'https://10bitlabs.co.uk/apps/pick-my-lift/'
     );
     await expect(page.getByText('App Submission', { exact: true })).toBeVisible();
+    await expect(page.locator('main header').getByText('Free', { exact: true })).toBeVisible();
+    await expect(page.getByText(/Think Tinder for gym exercises/)).toBeVisible();
+    await expect(page.getByText(/no subscriptions or in-app purchases/)).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Key features' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Save your equipment' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Train offline' })).toBeVisible();
@@ -46,6 +49,7 @@ test.describe('the App detail route', () => {
     await expect(page.locator('[data-badge] img')).toHaveCount(0);
     await expect(page.getByText('SR', { exact: true })).toHaveCount(0);
     await expect(page.getByText('Live', { exact: true })).toBeVisible();
+    await expect(page.locator('main header').getByText('Free', { exact: true })).toHaveCount(0);
     await expect(page.getByText('App Submission')).toHaveCount(0);
     const storeLink = page.getByRole('link', { name: 'open Sıra' });
     await expect(storeLink).toHaveAttribute(

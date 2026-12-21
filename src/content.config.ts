@@ -32,6 +32,8 @@ const apps = defineCollection({
     /** Free text, because store wording changes more often than a schema should. */
     platform: z.string(),
     status: z.enum(['live', 'app-submission', 'in-development']),
+    /** The App is free to download and use, including every feature. */
+    free: z.literal(true).optional(),
     features: z
       .object({
         intro: z.string(),

@@ -1,0 +1,171 @@
+---
+import AppMark from '../components/AppMark.astro';
+import { statusLabelOf, type App } from '../lib/apps';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  app: App;
+  structuredData?: object;
+}
+
+const { app, structuredData } = Astro.props;
+const { name, description, icon, initials, lang, platform, free } = app.data;
+const statusLabel = statusLabelOf(app);
+---
+
+<BaseLayout title={`${name} — 10 Bit Labs`} {description} {structuredData}>
+  <article class="page column">
+    <a class="back" href="/apps/">All apps</a>
+
+    <header class="hero">
+      <AppMark class="page-mark" {icon} {initials} width={116} height={116} />
+      <h1 {lang} data-app-title={app.id}>{name}</h1>
+      <p class="standfirst">{description}</p>
+      <div class="facts">
+        <span class="platform" data-platform>{platform}</span>
+        {statusLabel && <span class="tag">{statusLabel}</span>}
+        {free && <span class="tag price">Free</span>}
+      </div>
+    </header>
+
+    <div class="reading">
+      <slot name="reading" />
+    </div>
+    <slot />
+  </article>
+</BaseLayout>
+
+<style>
+  .page {
+    max-width: 980px;
+    padding-block: 80px 100px;
+  }
+
+  .back {
+    display: inline-block;
+    margin-bottom: 48px;
+    color: var(--textDim);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  .back:hover {
+    color: var(--accent);
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+    align-items: start;
+    gap: 18px clamp(26px, 5vw, 54px);
+    padding-bottom: 48px;
+    margin-bottom: 48px;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 52%, transparent);
+  }
+
+  .hero :global(.page-mark) {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--accent-edge);
+    border-radius: 16px;
+    color: var(--accent);
+    background: var(--accent-wash);
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  .hero :global(.page-mark.has-icon) {
+    border: 0;
+    background: none;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.7rem, 7vw, 5rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  .standfirst {
+    max-width: 58ch;
+    margin: 0;
+    color: var(--textDim);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    font-family: var(--font-mono);
+    font-size: var(--label-size);
+    letter-spacing: var(--label-tracking);
+  }
+
+  .platform {
+    color: var(--textDim);
+  }
+
+  .tag {
+    padding: 4px 8px;
+    border: 1px solid var(--accent-edge);
+    border-radius: 14px;
+    color: var(--text);
+    background: var(--accent-wash);
+  }
+
+  .price {
+    border-color: var(--accent);
+    color: var(--accentText);
+    background: var(--accent);
+  }
+
+  .reading {
+    max-width: 720px;
+  }
+
+  @media (max-width: 600px) {
+    .page {
+      padding-block: 56px 88px;
+    }
+
+    .back {
+      margin-bottom: 36px;
+    }
+
+    .hero {
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 16px 18px;
+      padding-bottom: 36px;
+      margin-bottom: 36px;
+    }
+
+    .hero :global(.page-mark) {
+      grid-row: 1;
+      border-radius: 14px;
+      font-size: 15px;
+    }
+
+    h1 {
+      align-self: center;
+      font-size: clamp(2rem, 10vw, 3.5rem);
+    }
+
+    .standfirst,
+    .facts {
+      grid-column: 1 / -1;
+    }
+
+    .standfirst {
+      font-size: 16px;
+    }
+  }
+</style>

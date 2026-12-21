@@ -25,6 +25,8 @@ test.describe('the per-App support route', () => {
     expect(guideResponse.status()).toBe(200);
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pick My Lift support');
+    const header = page.locator('main article > header');
+    await expect(header.locator('[data-badge] img')).toBeVisible();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
       'https://10bitlabs.co.uk/apps/pick-my-lift/support/'
@@ -35,7 +37,7 @@ test.describe('the per-App support route', () => {
       '/apps/pick-my-lift/'
     );
 
-    const topics = page.getByRole('navigation', { name: 'Pick My Lift support topics' });
+    const topics = header.getByRole('navigation', { name: 'Pick My Lift support topics' });
     await expect(topics.getByRole('link', { name: 'Contact support' })).toHaveAttribute(
       'href',
       'mailto:pmlsupport@10bitlabs.co.uk'
@@ -58,6 +60,7 @@ test.describe('the per-App support route', () => {
     expect(response?.status()).toBe(200);
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sıra support');
+    await expect(page.locator('main header [data-badge] .sira-icon')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Restore a purchase' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Refund and billing help' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Report a problem' })).toBeVisible();

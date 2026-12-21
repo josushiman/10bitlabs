@@ -2,9 +2,10 @@
 name: Pick My Lift
 icon: ../../assets/apps/pick-my-lift/prowler-icon.png
 initials: PML
-description: A curated exercise picker, matched to the equipment you have available.
+description: Find your next gym exercise quickly with the equipment you have.
 platform: iOS
 status: app-submission
+free: true
 order: 4
 features:
   intro: Use a quick equipment tier or choose individual types of gear. Narrow your remaining choices by equipment or muscle group as you go.
@@ -23,6 +24,9 @@ features:
       description: The exercise catalogue and your session are available offline, with no account required.
 ---
 
-Pick My Lift helps you choose your next exercise. Set your training focus, choose
-the equipment you have, and pick the highest complexity level you want to see.
-Pick My Lift builds a deck of matching exercises you can browse wherever you train.
+Think Tinder for gym exercises. Tell Pick My Lift what you want to train, which
+equipment is available and how complex you want the exercises to be. Swipe past
+suggestions until you find one you want to try.
+
+Pick My Lift is **free to download and use**. Every exercise and feature is
+included, with no subscriptions or in-app purchases.
