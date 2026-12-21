@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Prose from '../../../components/Prose.astro';
 import {
+  appSupportLinks,
   hasDetail,
   listApps,
   listSupportGuides,
@@ -27,6 +28,7 @@ const { app, support } = Astro.props;
 const { Content } = await render(support);
 const backPath = hasDetail(app) ? `/apps/${app.id}/` : '/apps/';
 const backLabel = hasDetail(app) ? `Back to ${app.data.name}` : 'All apps';
+const links = appSupportLinks(support.data.email, app.data.purchase);
 ---
 
 <BaseLayout
@@ -39,11 +41,7 @@ const backLabel = hasDetail(app) ? `Back to ${app.data.name}` : 'All apps';
     <p class="standfirst">{support.data.summary}</p>
 
     <nav class="actions" aria-label={`${app.data.name} support topics`}>
-      <a href="#refund-and-billing-help">Request a refund</a>
-      <a href="#restore-a-purchase">Restore a purchase</a>
-      <a href="#refund-and-billing-help">Billing help</a>
-      <a href="#report-a-problem">Report a problem</a>
-      <a href={`mailto:${support.data.email}`}>Contact support</a>
+      {links.map(({ href, label }) => <a href={href}>{label}</a>)}
     </nav>
 
     <Prose>

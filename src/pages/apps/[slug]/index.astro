@@ -107,10 +107,8 @@ const screenshots = screenshotsFor(app.id);
     {
       support && supportPath && (
         <AppSupportSummary
-          appName={name}
-          email={support.data.email}
-          responseTime={support.data.responseTime}
-          summary={support.data.summary}
+          app={app.data}
+          support={support.data}
           supportPath={supportPath}
         />
       )

@@ -85,6 +85,32 @@ export async function listSupportGuides(): Promise<Map<string, AppSupport>> {
   return new Map(guides.filter(isWritten).map((guide) => [guide.id, guide]));
 }
 
+/** Shared support actions. The detail page supplies a path to the guide. */
+export function appSupportLinks(
+  email: string,
+  purchase: App['data']['purchase'],
+  guidePath = ''
+) {
+  const links: { label: string; href: string }[] = [];
+
+  if (purchase) {
+    const billingHref = `${guidePath}#refund-and-billing-help`;
+    links.push({ label: 'Request a refund', href: billingHref });
+    if (purchase.restore) {
+      links.push({ label: 'Restore a purchase', href: `${guidePath}#restore-a-purchase` });
+    }
+    if (!guidePath) links.push({ label: 'Billing help', href: billingHref });
+  } else if (guidePath) {
+    links.push({ label: 'Support guide', href: guidePath });
+  }
+
+  links.push(
+    { label: 'Report a problem', href: `${guidePath}#report-a-problem` },
+    { label: 'Contact support', href: `mailto:${email}` }
+  );
+  return links;
+}
+
 /** The public label for a lifecycle state stored in content frontmatter. */
 export function statusLabelOf(app: App): string | undefined {
   switch (app.data.status) {

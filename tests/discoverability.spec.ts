@@ -43,6 +43,7 @@ test.describe('the sitemap', () => {
 
     // Written pages are discoverable. Fixtures exercise the remaining route states.
     expect(paths).toContain('/apps/pick-my-lift/');
+    expect(paths).toContain('/apps/pick-my-lift/support/');
     expect(paths).toContain('/apps/sira/');
     expect(paths).toContain('/apps/sira/privacy/');
     expect(paths).toContain('/apps/sira/support/');
