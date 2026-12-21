@@ -1,19 +1,36 @@
 ---
+import AppFeatures from '../components/AppFeatures.astro';
+import AppGallery from '../components/AppGallery.astro';
 import AppMark from '../components/AppMark.astro';
-import { statusLabelOf, type App } from '../lib/apps';
+import AppPricing from '../components/AppPricing.astro';
+import AppSupportSummary from '../components/AppSupportSummary.astro';
+import Prose from '../components/Prose.astro';
+import { screenshotsFor } from '../lib/app-screenshots';
+import { statusLabelOf, type App, type AppSupport } from '../lib/apps';
+import { appStructuredData } from '../lib/structured-data';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
   app: App;
-  structuredData?: object;
+  privacyPath?: string;
+  termsPath?: string;
+  support?: AppSupport;
+  supportPath?: string;
 }
 
-const { app, structuredData } = Astro.props;
-const { name, description, icon, initials, lang, platform, free } = app.data;
+const { app, privacyPath, termsPath, support, supportPath } = Astro.props;
+const { name, description, icon, initials, lang, platform, free, features, purchase, status, url } = app.data;
+const access = purchase ?? (free ? 'free' : undefined);
 const statusLabel = statusLabelOf(app);
+const screenshots = screenshotsFor(app.id);
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
-<BaseLayout title={`${name} — 10 Bit Labs`} {description} {structuredData}>
+<BaseLayout
+  title={`${name} — 10 Bit Labs`}
+  {description}
+  structuredData={appStructuredData(app, canonical, Astro.site!)}
+>
   <article class="page column">
     <a class="back" href="/apps/">All apps</a>
 
@@ -24,14 +41,36 @@ const statusLabel = statusLabelOf(app);
       <div class="facts">
         <span class="platform" data-platform>{platform}</span>
         {statusLabel && <span class="tag">{statusLabel}</span>}
-        {free && <span class="tag price">Free</span>}
+        {access === 'free' && <span class="tag price">Free</span>}
       </div>
     </header>
 
-    <div class="reading">
-      <slot name="reading" />
-    </div>
-    <slot />
+    <section class="reading" aria-label={`About ${name}`}>
+      <Prose><slot /></Prose>
+    </section>
+
+    {features && <AppFeatures appName={name} appLang={lang} {features} />}
+    <AppGallery appName={name} {screenshots} />
+    {access && <AppPricing {access} {privacyPath} {termsPath} />}
+    {support && supportPath && <AppSupportSummary app={app.data} support={support.data} {supportPath} />}
+
+    <nav class="onward" aria-label={`${name} links`}>
+      {status === 'live' && url && (
+        <a class="command" href={url} target="_blank" rel="noopener">
+          <span aria-hidden="true">$ </span>open {name}
+        </a>
+      )}
+      {!access && privacyPath && (
+        <a class="command" href={privacyPath}>
+          <span aria-hidden="true">$ </span>read the privacy policy
+        </a>
+      )}
+      {!access && termsPath && (
+        <a class="command" href={termsPath}>
+          <span aria-hidden="true">$ </span>read the terms of service
+        </a>
+      )}
+    </nav>
   </article>
 </BaseLayout>
 
@@ -130,6 +169,30 @@ const statusLabel = statusLabelOf(app);
 
   .reading {
     max-width: 720px;
+  }
+
+  .onward {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin-top: 72px;
+    padding-top: 26px;
+    border-top: 1px solid color-mix(in srgb, var(--border) 52%, transparent);
+  }
+
+  .onward:empty {
+    display: none;
+  }
+
+  .command {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--accent);
+  }
+
+  .command:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   @media (max-width: 600px) {

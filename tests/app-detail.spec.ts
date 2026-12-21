@@ -29,12 +29,22 @@ test.describe('the App detail route', () => {
     await expect(page.getByText('App Submission', { exact: true })).toBeVisible();
     await expect(page.locator('main header').getByText('Free', { exact: true })).toBeVisible();
     await expect(page.getByText(/Think Tinder for gym exercises/)).toBeVisible();
-    await expect(page.getByText(/no subscriptions or in-app purchases/)).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Key features' })).toBeVisible();
+    const highlights = page.getByRole('complementary', { name: 'Pick My Lift feature highlights' });
+    await expect(highlights.getByRole('listitem')).toHaveText([
+      'Training focus',
+      'Available equipment',
+      'Exercise complexity'
+    ]);
     await expect(page.getByRole('heading', { name: 'Save your equipment' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Train offline' })).toBeVisible();
     await expect(page.getByText(/Before and After reference positions/)).toBeVisible();
-    await expect(page.getByRole('complementary', { name: /supports Gonga/ })).toHaveCount(0);
+
+    const pricing = page.getByRole('region', { name: 'Access and pricing' });
+    await expect(pricing.getByRole('article')).toHaveCount(1);
+    await expect(pricing.getByRole('heading', { name: 'All features' })).toBeVisible();
+    await expect(pricing.getByText('Free', { exact: true })).toBeVisible();
+    await expect(pricing.getByText(/no subscriptions or in-app purchases/)).toBeVisible();
     await expect(page.getByRole('link', { name: 'open Pick My Lift' })).toHaveCount(0);
 
     await expectLegibleAtEitherEnd(page, '/apps/pick-my-lift/');
@@ -59,14 +69,18 @@ test.describe('the App detail route', () => {
     await expect(storeLink).toHaveAttribute('target', '_blank');
     await expect(storeLink).toHaveAttribute('rel', /noopener/);
     await expect(page.getByRole('heading', { name: 'Key features' })).toBeVisible();
-    await expect(
-      page.getByRole('complementary', { name: 'Sıra supports Gonga, Okey and Okey 101' })
-    ).toBeVisible();
+    const highlights = page.getByRole('complementary', { name: 'Sıra feature highlights' });
+    await expect(highlights.getByRole('listitem')).toHaveText(['Gonga', 'Okey', 'Okey 101']);
     await expect(page.getByRole('heading', { name: 'Keep scores clear' })).toBeVisible();
     await expect(page.getByText('LIVE TALLY')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Access and pricing' })).toBeVisible();
-    await expect(page.getByText('£2.99 once')).toBeVisible();
+    const pricing = page.getByRole('region', { name: 'Access and pricing' });
+    await expect(pricing.getByRole('article')).toHaveCount(2);
+    await expect(pricing.getByText('£2.99 once')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Need help?' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Support guide' })).toHaveAttribute(
+      'href',
+      '/apps/sira/support/'
+    );
     await expect(page.getByRole('link', { name: 'Contact support' })).toHaveAttribute(
       'href',
       'mailto:sirasupport@10bitlabs.co.uk'

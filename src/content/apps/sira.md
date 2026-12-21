@@ -10,7 +10,7 @@ lang: tr
 order: 2
 features:
   intro: Sıra keeps round-by-round scores, standings and results visible while your table keeps playing.
-  supportedGames: [Gonga, Okey, Okey 101]
+  highlights: [Gonga, Okey, Okey 101]
   items:
     - title: Keep scores clear
       label: LIVE TALLY
