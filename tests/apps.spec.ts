@@ -25,7 +25,7 @@ const SEED = [
     name: 'Pick My Lift',
     initials: 'PML',
     platform: 'iOS',
-    description: 'A curated exercise picker, matched to the equipment you have available.'
+    description: 'Find your next gym exercise quickly with the equipment you have.'
   },
   {
     name: 'Grid',

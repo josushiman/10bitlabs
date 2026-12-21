@@ -1,0 +1,130 @@
+---
+import AppMark from '../components/AppMark.astro';
+import Prose from '../components/Prose.astro';
+import { appSupportLinks, detailPathOf, type App, type AppSupport } from '../lib/apps';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  app: App;
+  support: AppSupport;
+}
+
+const { app, support } = Astro.props;
+const { name, icon, initials, lang, purchase } = app.data;
+const { email, summary } = support.data;
+const detailPath = detailPathOf(app);
+const links = appSupportLinks(email, purchase);
+---
+
+<BaseLayout title={`${name} support — 10 Bit Labs`} description={summary}>
+  <article class="page column">
+    <a class="back" href={detailPath ?? '/apps/'}>
+      {detailPath ? `Back to ${name}` : 'All apps'}
+    </a>
+
+    <header>
+      <div class="identity">
+        <AppMark class="support-mark" {icon} {initials} width={56} height={56} />
+        <h1><span {lang}>{name}</span> support</h1>
+      </div>
+      <p class="summary">{summary}</p>
+
+      <nav class="actions" aria-label={`${name} support topics`}>
+        {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+      </nav>
+    </header>
+
+    <Prose><slot /></Prose>
+  </article>
+</BaseLayout>
+
+<style>
+  .page {
+    max-width: 760px;
+    padding-block: 80px 100px;
+  }
+
+  .back {
+    display: inline-block;
+    margin-bottom: 36px;
+    color: var(--textDim);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  .back:hover {
+    color: var(--accent);
+  }
+
+  .identity {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: center;
+    gap: 18px;
+  }
+
+  .identity :global(.support-mark) {
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--accent-edge);
+    border-radius: 12px;
+    color: var(--accent);
+    background: var(--accent-wash);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .identity :global(.support-mark.has-icon) {
+    border: 0;
+    background: none;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 6vw, 3.75rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  .summary {
+    max-width: 58ch;
+    margin: 20px 0 0;
+    color: var(--textDim);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding-block: 18px;
+    margin-block: 28px 36px;
+    border-block: 1px solid color-mix(in srgb, var(--border) 52%, transparent);
+  }
+
+  .actions a {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  .actions a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 600px) {
+    .page {
+      padding-block: 56px 88px;
+    }
+
+    .summary {
+      font-size: 16px;
+    }
+  }
+</style>
