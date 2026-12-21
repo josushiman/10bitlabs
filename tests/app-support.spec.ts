@@ -8,7 +8,7 @@ test.describe('the per-App support route', () => {
     const summary = page.getByRole('navigation', { name: 'Pick My Lift support options' });
     await expect(summary.getByRole('link', { name: 'Contact support' })).toHaveAttribute(
       'href',
-      'mailto:pickmyliftsupport@10bitlabs.co.uk'
+      'mailto:pmlsupport@10bitlabs.co.uk'
     );
     await expect(summary.getByRole('link', { name: /purchase|refund|billing/i })).toHaveCount(0);
     await expect(summary.getByRole('link', { name: 'Report a problem' })).toHaveAttribute(
@@ -38,15 +38,15 @@ test.describe('the per-App support route', () => {
     const topics = page.getByRole('navigation', { name: 'Pick My Lift support topics' });
     await expect(topics.getByRole('link', { name: 'Contact support' })).toHaveAttribute(
       'href',
-      'mailto:pickmyliftsupport@10bitlabs.co.uk'
+      'mailto:pmlsupport@10bitlabs.co.uk'
     );
     await expect(topics.getByRole('link', { name: /purchase|refund|billing/i })).toHaveCount(0);
     await topics.getByRole('link', { name: 'Report a problem' }).click();
     await expect(page).toHaveURL('/apps/pick-my-lift/support/#report-a-problem');
     await expect(page.getByRole('heading', { name: 'Report a problem' })).toBeVisible();
     await expect(
-      page.getByRole('link', { name: 'pickmyliftsupport@10bitlabs.co.uk' })
-    ).toHaveAttribute('href', 'mailto:pickmyliftsupport@10bitlabs.co.uk');
+      page.getByRole('link', { name: 'pmlsupport@10bitlabs.co.uk' })
+    ).toHaveAttribute('href', 'mailto:pmlsupport@10bitlabs.co.uk');
     await expect(page.getByText(/iPhone model, iOS version and app version/)).toBeVisible();
     await expect(page.getByText(/Remove personal information/)).toBeVisible();
 

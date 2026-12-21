@@ -1,5 +1,5 @@
 ---
-email: pickmyliftsupport@10bitlabs.co.uk
+email: pmlsupport@10bitlabs.co.uk
 summary: Find help with exercise suggestions, saved equipment and problems using Pick My Lift on iPhone.
 ---
 
@@ -29,7 +29,7 @@ in the App Store and include the screen you were using in your report.
 
 ## Report a problem
 
-Email [pickmyliftsupport@10bitlabs.co.uk](mailto:pickmyliftsupport@10bitlabs.co.uk)
+Email [pmlsupport@10bitlabs.co.uk](mailto:pmlsupport@10bitlabs.co.uk)
 and include these details if available.
 
 - What happened, what you expected and the steps to reproduce it
