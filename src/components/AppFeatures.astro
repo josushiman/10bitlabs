@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { appName, appLang, features } = Astro.props;
-const { intro, items, supportedGames } = features;
+const { intro, items, highlights } = features;
 const [lead, ...supporting] = items;
 ---
 
@@ -18,19 +18,11 @@ const [lead, ...supporting] = items;
     <p>{intro}</p>
   </div>
 
-  <div class:list={['feature-panel', { 'with-score-strip': supportedGames }]}>
-    {
-      supportedGames && (
-        <aside
-          class="score-strip"
-          aria-label={`${appName} supports ${new Intl.ListFormat('en-GB').format(supportedGames)}`}
-        >
-          <h3 lang={appLang}>{appName}</h3>
-          <div class="games">{supportedGames.map((game) => <span>{game}</span>)}</div>
-          <div class="tally" aria-hidden="true"><span></span><span></span><span></span></div>
-        </aside>
-      )
-    }
+  <div class="feature-panel">
+    <aside class="feature-summary" aria-label={`${appName} feature highlights`}>
+      <h3 lang={appLang}>{appName}</h3>
+      <ul role="list">{highlights.map((highlight) => <li>{highlight}</li>)}</ul>
+    </aside>
 
     <div class="feature-field">
       <article class="lead">
@@ -93,55 +85,35 @@ const [lead, ...supporting] = items;
 
   .feature-panel {
     display: grid;
+    grid-template-columns: minmax(152px, 0.28fr) minmax(0, 0.72fr);
     border: 1px solid color-mix(in srgb, var(--border) 64%, transparent);
   }
 
-  .with-score-strip {
-    grid-template-columns: minmax(152px, 0.28fr) minmax(0, 0.72fr);
-  }
-
-  .score-strip {
+  .feature-summary {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 44px;
+    gap: 24px;
     padding: 28px;
     background: var(--accent);
     color: var(--accentText);
     font-family: var(--font-mono);
   }
 
-  .score-strip h3 {
+  .feature-summary h3 {
     font-family: var(--font-heading);
     font-size: 1.35rem;
     font-weight: 600;
   }
 
-  .games {
+  .feature-summary ul {
     display: grid;
     gap: 8px;
+    margin: auto 0;
+    padding: 0;
+    list-style: none;
     font-size: var(--label-size);
     letter-spacing: var(--label-tracking);
     text-transform: uppercase;
-  }
-
-  .tally {
-    display: grid;
-    gap: 7px;
-  }
-
-  .tally span {
-    height: 2px;
-    background: currentColor;
-    opacity: 0.68;
-  }
-
-  .tally span:nth-child(2) {
-    width: 76%;
-  }
-
-  .tally span:nth-child(3) {
-    width: 42%;
   }
 
   .feature-field {
@@ -216,26 +188,22 @@ const [lead, ...supporting] = items;
       gap: 10px;
     }
 
-    .with-score-strip {
+    .feature-panel {
       grid-template-columns: 1fr;
     }
 
-    .score-strip {
+    .feature-summary {
       flex-direction: row;
-      align-items: center;
-      gap: 18px;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px 18px;
       padding: 18px 20px;
     }
 
-    .games {
+    .feature-summary ul {
       display: flex;
       flex-wrap: wrap;
       gap: 6px 12px;
-    }
-
-    .tally {
-      width: 64px;
-      flex: 0 0 auto;
     }
 
     .lead,

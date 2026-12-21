@@ -2,41 +2,53 @@
 import type { App } from '../lib/apps';
 
 interface Props {
-  purchase: NonNullable<App['data']['purchase']>;
+  access: NonNullable<App['data']['purchase']> | 'free';
   privacyPath?: string;
   termsPath?: string;
 }
 
-const { purchase, privacyPath, termsPath } = Astro.props;
+const { access, privacyPath, termsPath } = Astro.props;
+const purchase = access === 'free' ? undefined : access;
+const offers = purchase
+  ? [
+      { label: purchase.freeLabel, value: purchase.freeValue, description: purchase.freeDescription },
+      { label: purchase.paidLabel, value: purchase.paidValue, description: purchase.paidDescription }
+    ]
+  : [
+      {
+        label: 'All features',
+        value: 'Free',
+        description: 'Every feature is included, with no subscriptions or in-app purchases.'
+      }
+    ];
 ---
 
 <section class="pricing" aria-labelledby="pricing-title" data-app-pricing>
   <div class="heading">
     <h2 id="pricing-title">Access and pricing</h2>
-    <p>{purchase.intro}</p>
+    <p>{purchase?.intro ?? 'Free to download and use.'}</p>
   </div>
 
   <div class="offers">
-    <article>
-      <h3>{purchase.freeLabel}</h3>
-      <p class="value">{purchase.freeValue}</p>
-      <p>{purchase.freeDescription}</p>
-    </article>
-    <article>
-      <h3>{purchase.paidLabel}</h3>
-      <p class="value">{purchase.paidValue}</p>
-      <p>{purchase.paidDescription}</p>
-    </article>
+    {offers.map(({ label, value, description }) => (
+      <article>
+        <h3>{label}</h3>
+        <p class="value">{value}</p>
+        <p>{description}</p>
+      </article>
+    ))}
   </div>
 
-  <div class="notes">
-    <p>{purchase.note}</p>
-    <p>{purchase.restore}</p>
-  </div>
+  {purchase && (
+    <div class="notes">
+      <p>{purchase.note}</p>
+      <p>{purchase.restore}</p>
+    </div>
+  )}
 
   {
     (privacyPath || termsPath) && (
-      <nav class="legal-links" aria-label="Purchase terms">
+      <nav class="legal-links" aria-label={purchase ? 'Purchase terms' : 'App policies'}>
         {privacyPath && <a href={privacyPath}>Privacy Policy</a>}
         {termsPath && <a href={termsPath}>Terms of Service</a>}
       </nav>
@@ -78,7 +90,8 @@ const { purchase, privacyPath, termsPath } = Astro.props;
 
   .offers {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     border-block: 1px solid color-mix(in srgb, var(--border) 64%, transparent);
   }
 
@@ -141,9 +154,12 @@ const { purchase, privacyPath, termsPath } = Astro.props;
     }
 
     .heading,
-    .offers,
     .notes {
       grid-template-columns: 1fr;
+    }
+
+    .offers {
+      grid-auto-flow: row;
     }
 
     .heading {

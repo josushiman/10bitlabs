@@ -1,22 +1,8 @@
 ---
 import { render } from 'astro:content';
+import type { ComponentProps } from 'astro/types';
 import AppDetailLayout from '../../../layouts/AppDetailLayout.astro';
-import AppFeatures from '../../../components/AppFeatures.astro';
-import AppGallery from '../../../components/AppGallery.astro';
-import AppPricing from '../../../components/AppPricing.astro';
-import AppSupportSummary from '../../../components/AppSupportSummary.astro';
-import Prose from '../../../components/Prose.astro';
-import { screenshotsFor } from '../../../lib/app-screenshots';
-import {
-  hasDetail,
-  listApps,
-  listPrivacyPolicies,
-  listSupportGuides,
-  listTerms,
-  type App,
-  type AppSupport
-} from '../../../lib/apps';
-import { appStructuredData } from '../../../lib/structured-data';
+import { hasDetail, listApps, listPrivacyPolicies, listSupportGuides, listTerms } from '../../../lib/apps';
 
 /*
   The route materialises from the content: only an App with a body gets a path,
@@ -44,105 +30,12 @@ export async function getStaticPaths() {
   }));
 }
 
-interface Props {
-  app: App;
-  privacyPath?: string;
-  termsPath?: string;
-  support?: AppSupport;
-  supportPath?: string;
-}
+type Props = ComponentProps<typeof AppDetailLayout>;
 
-const { app, privacyPath, termsPath, support, supportPath } = Astro.props;
-const { name, status, url, lang } = app.data;
-const { Content } = await render(app);
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const screenshots = screenshotsFor(app.id);
+const props = Astro.props;
+const { Content } = await render(props.app);
 ---
 
-<AppDetailLayout {app} structuredData={appStructuredData(app, canonical, Astro.site!)}>
-  <section slot="reading" aria-label={`About ${name}`}>
-    <Prose>
-      <Content />
-    </Prose>
-  </section>
-
-  {app.data.features && <AppFeatures appName={name} appLang={lang} features={app.data.features} />}
-
-  <AppGallery appName={name} screenshots={screenshots} />
-
-  {
-    app.data.purchase && (
-      <AppPricing
-        purchase={app.data.purchase}
-        privacyPath={privacyPath}
-        termsPath={termsPath}
-      />
-    )
-  }
-
-  {
-    support && supportPath && (
-      <AppSupportSummary
-        app={app.data}
-        support={support.data}
-        supportPath={supportPath}
-      />
-    )
-  }
-
-  <nav class="onward" aria-label={`${name} links`}>
-    {
-      /* A live App's store listing, and only a live one: the same rule the card
-         applies to itself, so a page cannot offer a link the catalogue would not. */
-      status === 'live' && url && (
-        <a class="command" href={url} target="_blank" rel="noopener">
-          <span aria-hidden="true">$ </span>open {name}
-        </a>
-      )
-    }
-    {
-      !app.data.purchase && privacyPath && (
-        <a class="command" href={privacyPath}>
-          <span aria-hidden="true">$ </span>read the privacy policy
-        </a>
-      )
-    }
-    {
-      !app.data.purchase && termsPath && (
-        <a class="command" href={termsPath}>
-          <span aria-hidden="true">$ </span>read the terms of service
-        </a>
-      )
-    }
-  </nav>
+<AppDetailLayout {...props}>
+  <Content />
 </AppDetailLayout>
-
-<style>
-  /* Empty when an App has neither a listing nor a legal document. */
-  .onward {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 28px;
-    padding-top: 26px;
-    border-top: 1px solid color-mix(in srgb, var(--border) 52%, transparent);
-  }
-
-  .onward:not(:empty) {
-    margin-top: 72px;
-  }
-
-  .onward:empty {
-    display: none;
-  }
-
-  .command {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    color: var(--accent);
-  }
-
-  .command:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-</style>

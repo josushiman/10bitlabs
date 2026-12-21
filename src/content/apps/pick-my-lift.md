@@ -9,6 +9,7 @@ free: true
 order: 4
 features:
   intro: Use a quick equipment tier or choose individual types of gear. Narrow your remaining choices by equipment or muscle group as you go.
+  highlights: [Training focus, Available equipment, Exercise complexity]
   items:
     - title: Browse matching exercises
       label: DISCOVERY
@@ -27,6 +28,3 @@ features:
 Think Tinder for gym exercises. Tell Pick My Lift what you want to train, which
 equipment is available and how complex you want the exercises to be. Swipe past
 suggestions until you find one you want to try.
-
-Pick My Lift is **free to download and use**. Every exercise and feature is
-included, with no subscriptions or in-app purchases.

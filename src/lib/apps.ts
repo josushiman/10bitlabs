@@ -93,6 +93,8 @@ export function appSupportLinks(
 ) {
   const links: { label: string; href: string }[] = [];
 
+  if (guidePath) links.push({ label: 'Support guide', href: guidePath });
+
   if (purchase) {
     const billingHref = `${guidePath}#refund-and-billing-help`;
     links.push({ label: 'Request a refund', href: billingHref });
@@ -100,8 +102,6 @@ export function appSupportLinks(
       links.push({ label: 'Restore a purchase', href: `${guidePath}#restore-a-purchase` });
     }
     if (!guidePath) links.push({ label: 'Billing help', href: billingHref });
-  } else if (guidePath) {
-    links.push({ label: 'Support guide', href: guidePath });
   }
 
   links.push(
