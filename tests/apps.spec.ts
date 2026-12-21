@@ -75,10 +75,10 @@ test.describe('the app catalogue', () => {
     expect(headings.indexOf('Pick My Lift')).toBeLessThan(headings.indexOf('Grid'));
   });
 
-  test('shows live and in-development Apps and links only written Apps', async ({ page }) => {
+  test('shows App lifecycle states and links to published detail pages', async ({ page }) => {
     await page.goto('/apps');
 
-    for (const name of ['Plan The Day', 'Fiilo', 'Pick My Lift']) {
+    for (const name of ['Plan The Day', 'Fiilo']) {
       const card = cardFor(page, name);
       await expect(card.getByText('In development')).toBeVisible();
       await expect(card.getByRole('link')).toHaveCount(0);
@@ -87,6 +87,10 @@ test.describe('the app catalogue', () => {
     const sira = cardFor(page, 'Sıra');
     await expect(sira.getByText('Live', { exact: true })).toBeVisible();
     await expect(sira.getByRole('link')).toHaveAttribute('href', '/apps/sira/');
+
+    const pickMyLift = cardFor(page, 'Pick My Lift');
+    await expect(pickMyLift.getByText('App Submission', { exact: true })).toBeVisible();
+    await expect(pickMyLift.getByRole('link')).toHaveAttribute('href', '/apps/pick-my-lift/');
 
     const grid = cardFor(page, 'Grid');
     await expect(grid.getByText('In development')).toBeVisible();

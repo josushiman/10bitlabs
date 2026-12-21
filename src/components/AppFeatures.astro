@@ -3,25 +3,34 @@ import type { App } from '../lib/apps';
 
 interface Props {
   appName: string;
+  appLang?: string;
   features: NonNullable<App['data']['features']>;
 }
 
-const { appName, features } = Astro.props;
-const [lead, ...supporting] = features.items;
+const { appName, appLang, features } = Astro.props;
+const { intro, items, supportedGames } = features;
+const [lead, ...supporting] = items;
 ---
 
 <section class="features" aria-labelledby="features-title" data-app-features>
   <div class="heading">
     <h2 id="features-title">Key features</h2>
-    <p>{features.intro}</p>
+    <p>{intro}</p>
   </div>
 
-  <div class="scoreboard">
-    <aside class="score-strip" aria-label={`${appName} supports Gonga, Okey and Okey 101`}>
-      <h3 lang="tr">{appName}</h3>
-      <div class="games"><span>GONGA</span><span>OKEY</span><span>OKEY 101</span></div>
-      <div class="tally" aria-hidden="true"><span></span><span></span><span></span></div>
-    </aside>
+  <div class:list={['feature-panel', { 'with-score-strip': supportedGames }]}>
+    {
+      supportedGames && (
+        <aside
+          class="score-strip"
+          aria-label={`${appName} supports ${new Intl.ListFormat('en-GB').format(supportedGames)}`}
+        >
+          <h3 lang={appLang}>{appName}</h3>
+          <div class="games">{supportedGames.map((game) => <span>{game}</span>)}</div>
+          <div class="tally" aria-hidden="true"><span></span><span></span><span></span></div>
+        </aside>
+      )
+    }
 
     <div class="feature-field">
       <article class="lead">
@@ -82,10 +91,13 @@ const [lead, ...supporting] = features.items;
     line-height: 1.65;
   }
 
-  .scoreboard {
+  .feature-panel {
     display: grid;
-    grid-template-columns: minmax(152px, 0.28fr) minmax(0, 0.72fr);
     border: 1px solid color-mix(in srgb, var(--border) 64%, transparent);
+  }
+
+  .with-score-strip {
+    grid-template-columns: minmax(152px, 0.28fr) minmax(0, 0.72fr);
   }
 
   .score-strip {
@@ -110,6 +122,7 @@ const [lead, ...supporting] = features.items;
     gap: 8px;
     font-size: var(--label-size);
     letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
   }
 
   .tally {
@@ -203,7 +216,7 @@ const [lead, ...supporting] = features.items;
       gap: 10px;
     }
 
-    .scoreboard {
+    .with-score-strip {
       grid-template-columns: 1fr;
     }
 

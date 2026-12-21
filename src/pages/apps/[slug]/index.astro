@@ -90,7 +90,7 @@ const screenshots = screenshotsFor(app.id);
       </Prose>
     </section>
 
-    {app.data.features && <AppFeatures appName={name} features={app.data.features} />}
+    {app.data.features && <AppFeatures appName={name} appLang={lang} features={app.data.features} />}
 
     <AppGallery appName={name} screenshots={screenshots} />
 

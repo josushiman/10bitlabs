@@ -126,7 +126,7 @@ test.describe('the home page', () => {
   }) => {
     await page.goto('/');
 
-    for (const name of ['Plan The Day', 'Fiilo', 'Pick My Lift']) {
+    for (const name of ['Plan The Day', 'Fiilo']) {
       const card = cardFor(page, name);
       await expect(card.getByText('In development')).toBeVisible();
       await expect(card.getByRole('link')).toHaveCount(0);
@@ -135,6 +135,10 @@ test.describe('the home page', () => {
     const sira = cardFor(page, 'Sıra');
     await expect(sira.getByText('Live', { exact: true })).toBeVisible();
     await expect(sira.getByRole('link')).toHaveAttribute('href', '/apps/sira/');
+
+    const pickMyLift = cardFor(page, 'Pick My Lift');
+    await expect(pickMyLift.getByText('App Submission', { exact: true })).toBeVisible();
+    await expect(pickMyLift.getByRole('link')).toHaveAttribute('href', '/apps/pick-my-lift/');
 
     const grid = cardFor(page, 'Grid');
     await expect(grid.getByText('In development')).toBeVisible();

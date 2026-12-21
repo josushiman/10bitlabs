@@ -34,6 +34,7 @@ const apps = defineCollection({
     features: z
       .object({
         intro: z.string(),
+        supportedGames: z.array(z.string()).nonempty().optional(),
         items: z
           .array(
             z.object({

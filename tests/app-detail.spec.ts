@@ -3,8 +3,8 @@ import { cardFor, expectLegibleAtEitherEnd } from './support';
 
 /*
   Routes materialise from content: an App gets a detail page when, and only when,
-  something has been written about it. Sıra now has a public page; fixtures keep
-  exercising combinations that no real App has reached yet.
+  something has been written about it. Fixtures exercise combinations that the
+  published App detail pages do not cover.
 */
 
 test.describe('the App detail route', () => {
@@ -14,6 +14,27 @@ test.describe('the App detail route', () => {
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Fixture Detailed App');
     await expect(page.getByText('Fixture body copy, which is what makes this App')).toBeVisible();
+  });
+
+  test('Pick My Lift has a public detail page during App Submission', async ({ page }) => {
+    await page.goto('/apps/');
+    await cardFor(page, 'Pick My Lift').getByRole('link').click();
+    await expect(page).toHaveURL('/apps/pick-my-lift/');
+
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pick My Lift');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://10bitlabs.co.uk/apps/pick-my-lift/'
+    );
+    await expect(page.getByText('App Submission', { exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Key features' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Save your equipment' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Train offline' })).toBeVisible();
+    await expect(page.getByText(/Before and After reference positions/)).toBeVisible();
+    await expect(page.getByRole('complementary', { name: /supports Gonga/ })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'open Pick My Lift' })).toHaveCount(0);
+
+    await expectLegibleAtEitherEnd(page, '/apps/pick-my-lift/');
   });
 
   test('Sıra has its dedicated public page and live App Store link', async ({ page }) => {
@@ -34,6 +55,9 @@ test.describe('the App detail route', () => {
     await expect(storeLink).toHaveAttribute('target', '_blank');
     await expect(storeLink).toHaveAttribute('rel', /noopener/);
     await expect(page.getByRole('heading', { name: 'Key features' })).toBeVisible();
+    await expect(
+      page.getByRole('complementary', { name: 'Sıra supports Gonga, Okey and Okey 101' })
+    ).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Keep scores clear' })).toBeVisible();
     await expect(page.getByText('LIVE TALLY')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Access and pricing' })).toBeVisible();
@@ -160,7 +184,7 @@ test.describe('the App detail route', () => {
   });
 
   test('an App with no body has no detail route', async ({ page }) => {
-    for (const slug of ['plan-the-day', 'fiilo', 'pick-my-lift']) {
+    for (const slug of ['plan-the-day', 'fiilo']) {
       const response = await page.goto(`/apps/${slug}`);
       expect(response?.status(), `/apps/${slug} should not exist`).toBe(404);
     }
@@ -178,7 +202,7 @@ test.describe('the App detail route', () => {
     await expect(cardFor(page, 'Sıra').getByRole('link')).toHaveAttribute('href', '/apps/sira/');
 
     // Nothing written, so nothing to link to — whatever the App's status.
-    for (const name of ['Plan The Day', 'Fiilo', 'Pick My Lift']) {
+    for (const name of ['Plan The Day', 'Fiilo']) {
       await expect(cardFor(page, name).getByRole('link')).toHaveCount(0);
     }
   });
