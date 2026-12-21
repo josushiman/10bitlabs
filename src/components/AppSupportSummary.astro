@@ -1,24 +1,23 @@
 ---
+import { appSupportLinks, type App, type AppSupport } from '../lib/apps';
+
 interface Props {
-  appName: string;
-  email: string;
-  responseTime: string;
-  summary: string;
+  app: App['data'];
+  support: AppSupport['data'];
   supportPath: string;
 }
 
-const { appName, email, responseTime, summary, supportPath } = Astro.props;
+const { app, support, supportPath } = Astro.props;
+const { email, responseTime, summary } = support;
+const links = appSupportLinks(email, app.purchase, supportPath);
 ---
 
 <section class="support" aria-labelledby="support-title" data-app-support>
   <h2 id="support-title">Need help?</h2>
   <div>
-    <p>{summary} We aim to reply {responseTime}.</p>
-    <nav aria-label={`${appName} support options`}>
-      <a href={`${supportPath}#refund-and-billing-help`}>Request a refund</a>
-      <a href={`${supportPath}#restore-a-purchase`}>Restore a purchase</a>
-      <a href={`${supportPath}#report-a-problem`}>Report a problem</a>
-      <a href={`mailto:${email}`}>Contact support</a>
+    <p>{responseTime ? `${summary} We aim to reply ${responseTime}.` : summary}</p>
+    <nav aria-label={`${app.name} support options`}>
+      {links.map(({ href, label }) => <a href={href}>{label}</a>)}
     </nav>
   </div>
 </section>

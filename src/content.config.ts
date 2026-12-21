@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { COMPANY } from './lib/company';
 
 /*
   The App content model. One markdown file per App, and the filename is the slug:
@@ -120,8 +121,8 @@ const appSupport = defineCollection({
     generateId: ({ entry }) => entry.replace(/\.support\.md$/, '')
   }),
   schema: z.object({
-    email: z.email(),
-    responseTime: z.string(),
+    email: z.email().default(COMPANY.email),
+    responseTime: z.string().optional(),
     summary: z.string()
   })
 });
