@@ -35,15 +35,34 @@ test.describe('the per-App privacy route', () => {
     );
   });
 
+  test('Pick My Lift links to its public, dated Privacy Policy', async ({ page }) => {
+    await page.goto('/apps/pick-my-lift/');
+    const privacyLink = page.getByRole('link', { name: 'Privacy Policy', exact: true });
+    await expect(privacyLink).toHaveAttribute('href', '/apps/pick-my-lift/privacy/');
+    await privacyLink.click();
+
+    await expect(page).toHaveURL(/\/apps\/pick-my-lift\/privacy\/$/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://10bitlabs.co.uk/apps/pick-my-lift/privacy/'
+    );
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pick My Lift privacy policy');
+    const main = page.getByRole('main');
+    await expect(main).toContainText('10BIT LABS LTD');
+    await expect(main.locator('time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
+    await expect(main.getByRole('heading', { name: 'Information stored on your device' })).toBeVisible();
+    await expect(main.getByRole('heading', { name: 'Backups' })).toBeVisible();
+    await expect(main).toContainText('Settings and support → Erase app data → Erase app data');
+    await expect(main.getByRole('link', { name: 'pmlsupport@10bitlabs.co.uk' })).toHaveAttribute(
+      'href',
+      'mailto:pmlsupport@10bitlabs.co.uk'
+    );
+  });
+
   test('an App with no privacy body has no privacy route', async ({ page }) => {
     // Other real Apps, and a fixture that has a detail page but no policy — the
     // routes are written separately and appear separately.
-    for (const slug of [
-      'plan-the-day',
-      'fiilo',
-      'pick-my-lift',
-      '_fixture-detailed-app'
-    ]) {
+    for (const slug of ['plan-the-day', 'fiilo', '_fixture-detailed-app']) {
       const response = await page.goto(`/apps/${slug}/privacy`);
       expect(response?.status(), `/apps/${slug}/privacy should not exist`).toBe(404);
     }
@@ -61,5 +80,6 @@ test.describe('the per-App privacy route', () => {
 
   test('the privacy page is legible on a small phone and on a desktop', async ({ page }) => {
     await expectLegibleAtEitherEnd(page, '/apps/_fixture-live-app/privacy');
+    await expectLegibleAtEitherEnd(page, '/apps/pick-my-lift/privacy/');
   });
 });

@@ -54,6 +54,7 @@ test.describe('the build the public gets', () => {
     expect(routes.filter((route) => route.startsWith('/apps/')).sort()).toEqual([
       '/apps/grid',
       '/apps/pick-my-lift',
+      '/apps/pick-my-lift/privacy',
       '/apps/pick-my-lift/support',
       '/apps/sira',
       '/apps/sira/privacy',
@@ -110,6 +111,7 @@ test.describe('the build the public gets', () => {
     ).toEqual([
       '/apps/grid/',
       '/apps/pick-my-lift/',
+      '/apps/pick-my-lift/privacy/',
       '/apps/pick-my-lift/support/',
       '/apps/sira/',
       '/apps/sira/privacy/',
