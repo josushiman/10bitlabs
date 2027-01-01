@@ -163,23 +163,23 @@ test.describe('the menu overlay is cut to the design measurements', () => {
     expect(overlay.flexDirection).toBe('column');
   });
 
-  test('closes with a 30px mono cross in a row padded 20px by 26px', async ({ page }) => {
+  test('right-aligns the 30px mono close button in a padded row', async ({ page }) => {
     const close = page.getByRole('button', { name: /close/i });
     const style = await close.evaluate((element) => {
       const own = getComputedStyle(element);
-      const row = getComputedStyle(element.parentElement!);
+      const row = element.parentElement!;
       return {
         fontSize: own.fontSize,
         fontFamily: own.fontFamily,
-        rowPadding: row.padding,
-        justify: row.justifyContent
+        rowPadding: getComputedStyle(row).padding,
+        rightInset: row.getBoundingClientRect().right - element.getBoundingClientRect().right
       };
     });
 
     expect(style.fontSize).toBe('30px');
     expect(style.fontFamily).toContain('JetBrains Mono');
     expect(style.rowPadding).toBe('20px 26px');
-    expect(style.justify).toBe('flex-end');
+    expect(style.rightInset).toBeCloseTo(26, 1);
   });
 
   test('prefixes each item with a 20px accent $ beside a 44px label', async ({ page }) => {
