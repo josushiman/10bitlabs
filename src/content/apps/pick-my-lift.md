@@ -4,7 +4,8 @@ icon: ../../assets/apps/pick-my-lift/prowler-icon.png
 initials: PML
 description: Find your next gym exercise quickly with the equipment you have.
 platform: iOS
-status: app-submission
+status: live
+url: https://apps.apple.com/us/app/pick-my-lift/id6847372460
 free: true
 order: 4
 features:
