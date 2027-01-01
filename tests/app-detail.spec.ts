@@ -16,7 +16,7 @@ test.describe('the App detail route', () => {
     await expect(page.getByText('Fixture body copy, which is what makes this App')).toBeVisible();
   });
 
-  test('Pick My Lift has a public detail page during App Submission', async ({ page }) => {
+  test('Pick My Lift has a live detail page and App Store link', async ({ page }) => {
     await page.goto('/apps/');
     await cardFor(page, 'Pick My Lift').getByRole('link').click();
     await expect(page).toHaveURL('/apps/pick-my-lift/');
@@ -26,7 +26,7 @@ test.describe('the App detail route', () => {
       'href',
       'https://10bitlabs.co.uk/apps/pick-my-lift/'
     );
-    await expect(page.getByText('App Submission', { exact: true })).toBeVisible();
+    await expect(page.getByText('Live', { exact: true })).toBeVisible();
     await expect(page.locator('main header').getByText('Free', { exact: true })).toBeVisible();
     await expect(page.getByText(/Think Tinder for gym exercises/)).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Key features' })).toBeVisible();
@@ -45,7 +45,13 @@ test.describe('the App detail route', () => {
     await expect(pricing.getByRole('heading', { name: 'All features' })).toBeVisible();
     await expect(pricing.getByText('Free', { exact: true })).toBeVisible();
     await expect(pricing.getByText(/no subscriptions or in-app purchases/)).toBeVisible();
-    await expect(page.getByRole('link', { name: 'open Pick My Lift' })).toHaveCount(0);
+    const storeLink = page.getByRole('link', { name: 'open Pick My Lift' });
+    await expect(storeLink).toHaveAttribute(
+      'href',
+      'https://apps.apple.com/us/app/pick-my-lift/id6847372460'
+    );
+    await expect(storeLink).toHaveAttribute('target', '_blank');
+    await expect(storeLink).toHaveAttribute('rel', /noopener/);
 
     await expectLegibleAtEitherEnd(page, '/apps/pick-my-lift/');
   });

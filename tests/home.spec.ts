@@ -137,7 +137,7 @@ test.describe('the home page', () => {
     await expect(sira.getByRole('link')).toHaveAttribute('href', '/apps/sira/');
 
     const pickMyLift = cardFor(page, 'Pick My Lift');
-    await expect(pickMyLift.getByText('App Submission', { exact: true })).toBeVisible();
+    await expect(pickMyLift.getByText('Live', { exact: true })).toBeVisible();
     await expect(pickMyLift.getByRole('link')).toHaveAttribute('href', '/apps/pick-my-lift/');
 
     const grid = cardFor(page, 'Grid');
